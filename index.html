@@ -45,7 +45,7 @@ let DATA;
 const $v=k=>({value:DATA.values[k]??""});
 async function show(){
  try{DATA=await (await fetch("data.json?"+Date.now())).json()}catch(e){$("msg").textContent="قیمت‌ها دریافت نشد. دوباره باز کن.";return}
- $("msg").textContent=DATA.sample?"⚠️ قیمت‌ها نمونه‌اند؛ منتشر نکن.":"";
+ $("msg").textContent=DATA.sample?"⚠️ قیمت‌ها نمونه‌اند؛ منتشر نکن.":(DATA.note||"");
  await logo.decode();
  const c=document.createElement("canvas");c.width=1080;c.height=1700;const g=c.getContext("2d");
  const grad=(y0,y1,stops)=>{const q=g.createLinearGradient(0,y0,0,y1);stops.forEach((s,i)=>q.addColorStop(i/(stops.length-1),s));return q};
